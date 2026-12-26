@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맛집 추천 리스트 · 일본 9박 10일 (2026.12.26–2027.01.04)</title>
+<meta name="description" content="일자별 점심·카페·저녁 1~3순위 맛집 27곳 리스트. 날짜별 필터, 구글 지도·내 위치 길찾기 연결.">
+<style>
+:root{
+  --ink:#1c2333; --muted:#5d6576; --faint:#8a90a0;
+  --paper:#f6f2ea; --card:#fffdf9; --line:#e6ddd0;
+  --red:#b23f2c; --amber:#93600a; --green:#2c674c; --blue:#294c79;
+  --serif:"Nanum Myeongjo","AppleMyungjo","Batang","Noto Serif KR",Georgia,serif;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --shadow:0 10px 30px rgba(40,30,15,.07),0 2px 6px rgba(40,30,15,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.62;font-size:15.5px;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 6%,rgba(178,63,44,.06),transparent 32%),radial-gradient(circle at 88% 2%,rgba(44,103,76,.07),transparent 30%);}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.jp{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;font-weight:500}
+
+.hero{color:#fff;background:
+  radial-gradient(1200px 500px at 85% -10%,rgba(226,168,110,.35),transparent 60%),
+  linear-gradient(135deg,#17233b 0%,#22324f 48%,#2e2b3c 100%);}
+.hero-in{padding:46px 22px 40px;max-width:1140px;margin:0 auto}
+.kicker{letter-spacing:.16em;font-size:12px;font-weight:700;color:#f0c9a8;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,4.6vw,46px);line-height:1.22;margin:12px 0 10px}
+.hero h1 em{font-style:normal;color:#ffd9a8}
+.hero p{max-width:780px;color:#d7deea;margin:0 0 14px}
+.hero .back{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700}
+.hero .back:hover{text-decoration:none;background:rgba(255,255,255,.2)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 14px;font-size:13px;color:#dfe6f1}
+.stat b{color:#fff;font-size:16px}
+
+.filterbar{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:11px 0}
+.filter-in{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filter-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:13px;font-weight:700;color:#3d4658;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#c9bda9}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+
+main{max-width:1140px;margin:0 auto;padding:26px 22px 60px}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:13px 16px;font-size:14px;margin-bottom:26px;color:#4a4f5c}
+.notice b{color:var(--ink)}
+
+.day-sec{margin-bottom:44px}
+.d-head{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.d-date{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+.d-head h2{font-size:17px;margin:0;line-height:1.35}
+.d-head p{margin:2px 0 0;font-size:12.6px;color:var(--muted)}
+.d-count{margin-left:auto;font-size:12.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:5px 12px;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:16px;padding:15px;display:flex;flex-direction:column}
+.card.cafe{border-top-color:#3c7d5d}
+.card.dinner{border-top-color:#3a4f7c}
+.c-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px}
+.meal{font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.badge{font-size:11px;font-weight:800;background:#e4f0e9;color:#2c674c;border:1px solid #bcd9c9;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.card h3{margin:0 0 4px;font-size:16.5px;line-height:1.4}
+.card h3 .jp{display:block;font-size:12px;color:var(--muted);margin-top:1px;font-weight:500}
+.dist{background:#fbf8f2;border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:7px 10px;margin:6px 0 9px;font-size:12.8px}
+.dist b{display:block;color:var(--ink)}
+.dist small{display:block;color:var(--muted);font-size:11.8px;margin-top:1px}
+.facts{list-style:none;margin:0 0 9px;padding:0;font-size:12.8px;color:#4a4f5c}
+.facts li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.facts li:last-child{border-bottom:0}
+.facts li span:first-child{color:var(--faint);font-weight:700}
+.tip{background:#f9f6ef;border:1px solid var(--line2,#efe8dd);border-radius:10px;padding:8px 10px;font-size:12.7px;color:#4a4f5c;margin:0 0 10px;line-height:1.55}
+.tip b{color:var(--ink)}
+.ranks{background:#faf7f1;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:0 0 11px;font-size:12.6px;line-height:1.55;color:#4a4f5c}
+.rk{display:grid;grid-template-columns:46px 1fr;gap:8px;margin:5px 0;align-items:start}
+.rk:first-child{margin-top:0}
+.rk:last-child{margin-bottom:0}
+.rk > b{font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:3px 0;text-align:center;letter-spacing:.02em;line-height:1.35}
+.rk .r1{background:#1c2333}
+.rk .r2{background:#3a4f7c}
+.rk .r3{background:#8c6bb8}
+.rk span b{color:var(--ink)}
+.btns{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.btn:hover{text-decoration:none;background:#f4efe6}
+.btn.map{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.map:hover{background:#333d55}
+.btn.dir{background:var(--blue-soft,#e6eef8);border-color:#bfd1e8;color:#24456f}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 22px 34px;font-size:13.4px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{font-weight:700}
+
+@media (max-width:720px){
+  body{font-size:14.8px}
+  .grid{grid-template-columns:1fr}
+  .d-head{flex-wrap:wrap;gap:8px}
+  .d-count{margin-left:0}
+  .hero-in{padding:34px 22px 30px}
+}
+@media print{
+  .filterbar,.btns,.hero .back{display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid;box-shadow:none}
+  .day-sec{break-before:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">FOOD GUIDE · 2026.12.26 – 2027.01.04</div>
+    <h1>일자별 <em>맛집 추천 리스트</em></h1>
+    <p>9박 10일 렌터카 여행의 <b>점심 · 카페 · 저녁 1순위</b>와 <b>2·3순위 대체안</b>을 한 페이지에 모았습니다.
+       각 카드의 순위를 누르지 않아도 <b>구글 지도 · 내 위치 길찾기</b> 버튼으로 바로 연결됩니다.</p>
+    <a class="back" href="index.html">← 전체 일정·지도 보기</a>
+    <div class="stats">
+      <div class="stat"><b>27곳</b> 점심·카페·저녁</div>
+      <div class="stat"><b>10일</b> 날짜별 필터</div>
+      <div class="stat"><b>1~3순위</b> 장소별 대체안</div>
+      <div class="stat"><b>렌터카</b> 12/26 모리야부터</div>
+    </div>
+  </div>
+</header>
+
+<nav class="filterbar" aria-label="날짜 필터">
+  <div class="filter-in">
+    <button class="chip on" data-day="all">전체 27곳</button>
+    <button class="chip" data-day="d1226">12/26</button>
+    <button class="chip" data-day="d1227">12/27</button>
+    <button class="chip" data-day="d1228">12/28</button>
+    <button class="chip" data-day="d1229">12/29</button>
+    <button class="chip" data-day="d1230">12/30</button>
+    <button class="chip" data-day="d1231">12/31</button>
+    <button class="chip" data-day="d0101">1/1</button>
+    <button class="chip" data-day="d0102">1/2</button>
+    <button class="chip" data-day="d0103">1/3</button>
+    <button class="chip" data-day="d0104">1/4</button>
+  </div>
+</nav>
+
+<main>
+  <div class="notice"><b>이용 방법:</b> 상단 날짜 칩을 누르면 그날 맛집만 남습니다. 카드의 <b>순위 라벨(1·2·3순위)</b>은 같은 끼니의 대체안 순서이고,
+  <b>구글 지도</b>는 가게 검색, <b>내 위치에서 길찾기</b>는 현재 위치 기준 경로입니다. 영업시간·휴무는 2026년 12월 25일 기준이니 방문 전 지도 앱으로 한 번 더 확인하세요.</div>
+
+  <section class="day-sec" id="d1226" data-day="d1226">
+    <div class="d-head">
+      <div class="d-date">12/26</div>
+      <div><h2>다카마쓰 도착 — 렌터카 · 모리야 우동 · 리쓰린 · 야시마 일몰</h2><p>다카마쓰공항 11:00 입국 → 공항에서 렌터카 인수 → 모리야(もり家) 본점 점심 → 시내 → 숙소: 호텔 에어리어원 (西の丸町 2-23 · 다카마쓰역 도보 4분)</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인 · 렌터카 필수</span></div>
+        <h3>모리야 본점<span class="jp">本格手打もり家 高松本店 · 혼카쿠 테우치 모리야</span></h3>
+        <div class="dist"><b>다카마쓰공항 → 차 8–10분</b><small>주차 40대 무료 · 다카마쓰역에서 차 35분고카초 구릉지 · 완전 수타 우동</small></div>
+        <ul class="facts"><li><span>위치</span><span>香川町川内原 1575-1 · 주차 40대</span></li><li><span>영업</span><span>10:30–18:00 · <b>목·금 휴무</b> (공휴일은 영업 → 12/26 토 정상)</span></li><li><span>메뉴</span><span>가키아게 오로시 우동 980엔 · 가케 400엔 · 토리텐 980엔</span></li></ul>
+        <p class="tip">렌터카로 공항에서 바로 갈 수 있는 <b>첫날 점심 최적지</b>. 타베로그 우동 백명점. 주말 점심은 줄이 붑니 <b>12:00 도착</b>을 맞추고, 카드 결제는 안 되니 현금·PayPay 준비.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>모리야 본점 (もり家)</b> — 공항서 차 8분 · 12:00 (10:30–18:00, 목·금 휴무)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>모리야 심볼타워점</b> — 시내 방향 · 점심 11:00–14:30 (LO 14:30) — 본점 웨이팅 대체</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>메리켄야 다카마쓰역앞점</b> — 역 앞 · 빠른 한 그릇 — 리쓰린 동선 유지</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=本格手打もり家 高松本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=本格手打もり家 高松本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 확인</span></div>
+        <h3>기쿠게쓰테이<span class="jp">掬月亭 · 리쓰린공원 내</span></h3>
+        <div class="dist"><b>리쓰린공원 남호변</b><small>입장 후 도보 2–3분</small></div>
+        <ul class="facts"><li><span>영업</span><span>9:00–16:30 · <b>마지막 입장 16:00</b></span></li><li><span>휴무</span><span>12/30–31 (12/26 정상 영업)</span></li><li><span>가격</span><span>말차 세트 800엔 + 공원 입장료 500엔</span></li></ul>
+        <p class="tip">남호를 바라보는 다다미에서 말차. 14:10–14:45로 잡고 15:05까지 남쪽 정원을 마무리하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>掬月亭 (기쿠게쓰테이)</b> — 리쓰린 남호 다다미 말차 · 14:10–14:45</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>Café de Ritsurin</b> — 공원 안, 12/26 영업(12/28–31 휴무) — 말차 줄 대체</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>테이크아웃 커피</b> — 공원에서 들고 남쪽 정원 산책 · 15:05까지</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=掬月亭 栗林公園" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=掬月亭 栗林公園" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 · 대기</span></div>
+        <h3>잇카쿠 다카마쓰점<span class="jp">一鶴 高松店 · 호네쓰키도리</span></h3>
+        <div class="dist"><b>숙소에서 차 5분 / 도보 15분</b><small>다카마쓰역에서 차 5분 · 주차장 없음</small></div>
+        <ul class="facts"><li><span>위치</span><span>鍛冶屋町 4-11 · 96석</span></li><li><span>영업</span><span>토·일·공휴일 11:00–23:00 · 화 휴무 · 12/31 휴무</span></li><li><span>메뉴</span><span>히나도리(부드러움)·오야도리(쫄깃)·닭육수 주먹밥</span></li></ul>
+        <p class="tip">주말 저녁은 대기가 있으니 <b>18:30 이전 입장</b>. 이름을 적고 기다리는 동안 마루가메마치 상점가를 먼저 산책해도 좋습니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>잇카쿠 다카마쓰점</b> — 호네쓰키도리 · 18:30 이전 입장 (주말 대기)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>란마루 본점 (蘭丸)</b> — 大工町, 17:00–22:30, 부정휴·일요일 영업</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>호텔 근처</b> — 현장 대체 — 마루가메마치·역 앞에서 간단히</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=一鶴 高松店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=一鶴 高松店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d1227" data-day="d1227">
+    <div class="d-head">
+      <div class="d-date">12/27</div>
+      <div><h2>구라시키 미관지구 — 오카야마성 · 고라쿠엔</h2><p>다카마쓰 09:00 → 구라시키(약 1시간 30분) → 오카야마(약 35–40분) · 숙소: 원파이브 오카야마 (城下 도보 1분)</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인 · 예약 권장</span></div>
+        <h3>유나기 구라시키 본점<span class="jp">ゆうなぎ 倉敷本店</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 0.4 km</b><small>미관지구 운하 → 도보 5분오하라미술관 → 도보 5분 · 구라시키역 → 도보 8분</small></div>
+        <ul class="facts"><li><span>위치</span><span>中央 2-1-18 · 미관지구 입구 교차로</span></li><li><span>영업</span><span>런치 11:30–14:00 · <b>연중무휴</b> · 12/27 정상</span></li><li><span>가격</span><span>런치 1,800–2,500엔대 · <b>12/26–1/5 +10%</b></span></li><li><span>메뉴</span><span>가쓰오·사와라 와라야키, 세토우치 정식, 타코메시</span></li></ul>
+        <p class="tip"><b>11:30 첫 타임으로 예약</b>하세요. 12:45에는 나와야 미야케 상점 대기까지 감안해 14:10 출발을 지킬 수 있습니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>유나기 구라시키 본점</b> — 가이세키 정식 · 11:30 첫 타임 예약</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>미야케 상점</b> — 카레 1,100엔으로 대체, 파르페는 테이크아웃/생략</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>미관지구 상점가 베이커리·카페</b> — 현장 대체 — 11:00 오픈 동시 입장도 옵션</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=ゆうなぎ 倉敷本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=ゆうなぎ 倉敷本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 확인 · 대기</span></div>
+        <h3>미야케 상점<span class="jp">町家喫茶 三宅商店 · 本町 3-11</span></h3>
+        <div class="dist"><b>유나기에서 도보 6분</b><small>약 0.4 km · 오하라미술관 도보 2분</small></div>
+        <ul class="facts"><li><span>영업</span><span>일요일 8:30–17:00 (LO 16:30) · 연중무휴</span></li><li><span>메뉴</span><span>겨울 한정 <b>구로마메&amp;흑임자 파르페 1,540엔</b>, 미야케 카레 1,100엔</span></li><li><span>기타</span><span>전용 주차장 없음 · 카드/QR 결제 가능</span></li></ul>
+        <p class="tip">13:00 도착 목표. 웨이팅이 30분을 넘으면 파르페를 포기하고 운하 산책으로 바꿔 14:00에 출발하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>미야케 상점</b> — 파르페·카레 · 13:00 도착 목표</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>미관지구 안 다른 카페</b> — 현장 선택 — 웨이팅 30분 초과 시</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>운하·창고 거리 산책 + 디저트</b> — 오카야마 도착 후 편의점·백화점에서 후처리</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=三宅商店 倉敷" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=三宅商店 倉敷" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 예상 · 현금만</span></div>
+        <h3>카쓰동 노무라<span class="jp">カツ丼 野村 (味司 野村)</span></h3>
+        <div class="dist"><b>오카야마성 → 약 1.3 km</b><small>도보 17분 · 오카야마역 동쪽 출구 → 약 0.6 km(도보 8분)원파이브 → 약 0.8 km</small></div>
+        <ul class="facts"><li><span>위치</span><span>平和町 1-10 · 시로시타 전차 니시카와루코도코엔 도보 1분</span></li><li><span>영업</span><span>일·공휴일 17:00–20:30 (런치 11:00–14:30) · 월 휴무</span></li><li><span>결제</span><span><b>현금만</b> · 예약 불가 · 주차 없음</span></li><li><span>메뉴</span><span>데미카츠동 — 보통 / 2/3 / 1/2 사이즈</span></li></ul>
+        <p class="tip">18:15 도착 목표. 여러 명이면 데미카츠동 보통 + 작은 사이즈(2/3·1/2)를 섞어 주문하면 여러 가지를 맛볼 수 있습니다. 연말 휴무 시작일이 명시돼 있지 않아 <b>당일 17:50 전화 확인</b>을 권장.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>카쓰동 노무라</b> — 味司 野村 · 18:15 도착 목표, 17:50 전화 영업 확인</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>みのるダイニング さんすて岡山</b> — 오카야마역 직결, 데미카츠동, 10:00–22:00 무휴</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>グリル蔵敷 岡山一番街</b> — 역 도보 3분, 11:00–22:00</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=カツ丼 野村 岡山市" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=カツ丼 野村 岡山市" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d1228" data-day="d1228">
+    <div class="d-head">
+      <div class="d-date">12/28</div>
+      <div><h2>기노사키온천 — 게 점심 · 외탕 2–3곳 → 도요오카</h2><p>오카야마 08:00 → 기노사키(약 3시간 10분·휴게소 1회) → 도요오카(약 15–20분) · 숙소: 호텔 라이브맥스 도요오카</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인 · 웨이팅</span></div>
+        <h3>가이추엔 본점<span class="jp">おけしょう鮮魚 海中苑 本店 · 2F</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 0.2 km</b><small>기노사키온센역 → 도보 3분주차장 → 도보 3분</small></div>
+        <ul class="facts"><li><span>위치</span><span>城崎町湯島 132 · 1F 어시장, 2F 식당</span></li><li><span>영업</span><span>11:00–18:45 (LO 18:00) · <b>1/1–1/3 휴무</b> (12/28 정상)</span></li><li><span>가격</span><span>해산물동 2,000–3,300엔 · 게 덮밥 · 게 코스</span></li><li><span>예약</span><span>일반석 예약 불가(줄 서기) · 카드 가능</span></li></ul>
+        <p class="tip">11:45 도착 목표. 연말 웨이팅 20–40분 각오. 1F에서 생선을 골라 2F에서 조리해 먹을 수도 있습니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>가이추엔 본점</b> — 게 회·조리 · 11:45, 웨이팅 20–40분 각오</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>お食事処 山よし</b> — 게 도로로동 1,500엔·게살덮밥, 11:00–17:00 (LO 15:30), 부정휴, 예약 0796-32-3841</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>기노사키 온천가 식당</b> — 현장 대체 — 만석 시 마을 안 가게로</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=おけしょう鮮魚 海中苑 本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=おけしょう鮮魚 海中苑 本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 예상</span></div>
+        <h3>오이모토카누레 기노사키 족욕카페<span class="jp">お芋とカヌレ 城崎足湯カフェ</span></h3>
+        <div class="dist"><b>기노사키온센역 도보 1–2분</b><small>약 0.1 km · 가이추엔에서 도보 3분</small></div>
+        <ul class="facts"><li><span>위치</span><span>城崎町湯島 86 · 40석(족욕 24석)</span></li><li><span>영업</span><span>9:00–18:00 (LO 17:00) · 부정휴</span></li><li><span>메뉴</span><span>군고구마 몽블랑 소프트 900–1,300엔 · 카눌레 150–220엔</span></li></ul>
+        <p class="tip">온천 후 따뜻한 족욕과 군고구마 디저트. 현장 판매 타월(300엔)도 있지만 호텔 타월을 챙기면 편합니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>오이모토카누레 족욕카페</b> — 군고구마 디저트 + 온천달걀 · 15:05</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>城崎ジェラートカフェ Chaya</b> — 9:30–17:30, 화 휴무 → 12/28(월) 영업, 온천달걀 체험 300엔</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>온천가 산책길 디저트카페</b> — 현장 대체 — 로프웨이 입구 방향</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=お芋とカヌレ 城崎足湯カフェ" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=お芋とカヌレ 城崎足湯カフェ" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 · 예약</span></div>
+        <h3>도쓰<span class="jp">食楽酒房 とつ · 도요오카</span></h3>
+        <div class="dist"><b>도요오카역 도보 4분 / 호텔 도보 7–8분</b><small>약 0.6–0.7 km</small></div>
+        <ul class="facts"><li><span>위치</span><span>千代田町 7-10 · 4대 주차</span></li><li><span>영업</span><span>17:30–23:30 (LO 22:30) · <b>일요일 휴무</b> → 12/28 월 영업</span></li><li><span>가격</span><span>4,000–5,000엔 · 사시미·해산물·야키토리·게</span></li><li><span>예약</span><span>0796-23-7141 · 전화 예약 권장</span></li></ul>
+        <p class="tip"><b>18:00–18:15 예약</b>. 오너가 시장에서 직접 고른 해산물과 ‘다지마 명물 닭’ 야키토리. 호텔에서 걸어서 갈 수 있어 술 한 잔도 편합니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>도쓰 (食楽酒房 とつ)</b> — 시장 해산물·다지마 닭 야키토리 · 18:00–18:15 예약</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>紀ノ川</b> — 千代田町 3-6, 17:00–22:00, 게·지도리·코스, 예약 0796-22-4817</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>호텔 근처 편의점·패밀리레스토랑</b> — 현장 대체 — 도보로 끝나는 범위</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=食楽酒房 とつ 豊岡" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=食楽酒房 とつ 豊岡" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d1229" data-day="d1229">
+    <div class="d-head">
+      <div class="d-date">12/29</div>
+      <div><h2>이네 유람선 — 아마노하시다테 → 교토</h2><p>도요오카 08:30 → 이네(약 1시간 30분) → 가사마쓰 공원(약 25 km·30분) → 교토 니시진(약 2시간 10분) · 숙소: 호텔 마사히사</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인</span></div>
+        <h3>후나야식당<span class="jp">舟屋食堂 · 이네우라공원 2F</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 2.5 km</b><small>이네 유람선 승선장(日出) → 차 5분이네 마을 도보 산책 시 20–25분</small></div>
+        <ul class="facts"><li><span>위치</span><span>平田 491 · 伊根町観光協会 2F(舟屋群 뷰)</span></li><li><span>영업</span><span>11:00–15:00 (LO 14:45) · <b>목 휴무</b> · 12/31–1/4 휴무</span></li><li><span>가격</span><span>해산물덮밥·부리동·배 모둠정식 1,500–2,500엔대</span></li><li><span>예약</span><span>불가(현장 줄) · <b>현금 권장</b></span></li></ul>
+        <p class="tip">10:55 유람선을 내려 차로 5분 이동 → 11:00 오픈과 동시에 입장. 11:45에는 나와야 INE CAFE와 12:20 출발이 지켜집니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>후나야식당 (舟屋食堂)</b> — 이네 우라마치 해산물 · 11:00 오픈 동시 입장</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>海宮 (わだつみ)</b> — 11:30–14:30 (LO 14:00), 수 휴무 → 12/29(화) 영업, 이네 해산물 점심</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>이네 항구 주변 식당</b> — 현장 대체 — 만석이면 舟屋群 쪽으로</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=舟屋食堂 伊根" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=舟屋食堂 伊根" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 확인 (12/29)</span></div>
+        <h3>INE CAFE<span class="jp">INE CAFE · 舟屋日和</span></h3>
+        <div class="dist"><b>후나야식당에서 도보 7분</b><small>약 0.5 km · 이네만 바로 앞</small></div>
+        <ul class="facts"><li><span>위치</span><span>平田 593-1 · 舟屋日和 시설 내</span></li><li><span>영업</span><span>10:30–17:00 (LO 16:30) · 수 휴무 · <b>12/31–1/3 휴무</b></span></li><li><span>메뉴</span><span>케이크·카페라테·아히포케동(점심 한정) · 1,000–1,500엔대</span></li></ul>
+        <p class="tip">12:15 출발 목표라 25분만. 웨이팅이 있으면 테이크아웃해 바다 쪽 우드덱에서 마시고 바로 이동하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>INE CAFE</b> — 舟屋日과 디저트 · 12:15, 25분만</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>테이크아웃 후 바다 우드덱</b> — 웨이팅 시 테이크아웃해 우드덱에서 마시고 바로 이동</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>카페 생략 → 가사마쓰 공원</b> — 전망에 15분 더 투자 · 비가 오면 카페 체류 연장</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=INE CAFE 伊根" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=INE CAFE 伊根" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 필요</span></div>
+        <h3>키친 파파<span class="jp">洋食屋キッチンパパ · 센본이마데가와</span></h3>
+        <div class="dist"><b>숙소 인근(센본이마데가와) 기준 · 약 0.25 km</b><small>도보 3분 · 실제 숙소 위치에 따라 달라짐</small></div>
+        <ul class="facts"><li><span>위치</span><span>上京区姥ヶ西町 591 · 쌀가게 안쪽 양식당</span></li><li><span>영업</span><span>디너 17:30–19:30 LO · <b>목 휴무</b> · 예약 불가</span></li><li><span>가격</span><span>데미글라스 함박·오므라이스·에비후라이 1,500–2,000엔대</span></li></ul>
+        <p class="tip">장거리 운전 후 숙소 근처에서 편하게. <b>12/29 영업 여부를 인스타(@kitchenpapa_kyoto)나 075-441-4119로 당일 확인</b>하고, LO 19:30이라 18:15 입장하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>키친 파파</b> — 센본이마데가와 · 17:30–19:30 LO (목 휴무·예약 불가 → 당일 영업 확인)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>요시무라 다이마루 별저</b> — 다이마루 교토 8F, 17:00–21:30 (LO 21:00), 12/29 정상, 차 10–15분</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>西陣 齊 阿うん</b> — 예약제 가이세키, 17:30–22:00 (LO 21:30), 6,600엔~, 화 부정휴, 075-205-4320</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=洋食屋キッチンパパ 京都" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=洋食屋キッチンパパ 京都" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d1230" data-day="d1230">
+    <div class="d-head">
+      <div class="d-date">12/30</div>
+      <div><h2>교토 동쪽 — 후시미이나리 · 기요미즈데라 · 기온 · 니시키시장</h2><p>숙소 08:00 → 후시미이나리 08:40 → 기요미즈데라 11:00 → 기온 13:00 → 니시키시장 → 폰토초</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">부정휴 · 예약 확인</span></div>
+        <h3>기온 미야코<span class="jp">京都肉×青果サワー 京 ～miyako～</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 0.45 km</b><small>야사카신사 → 도보 6분기요미즈데라 → 산넨자카 경유 도보 약 1.8 km(25–30분)</small></div>
+        <ul class="facts"><li><span>위치</span><span>東山区富永町 108-3 · 기온시조역 도보 2분</span></li><li><span>영업</span><span>11:30–15:00 (LO 14:00/14:30) · <b>부정휴</b> · 80분 이용</span></li><li><span>가격</span><span>런치 3,000–4,000엔대</span></li><li><span>메뉴</span><span>교토고기 스테이크·교토 야채 오반자이 9종·교토고기 런치</span></li></ul>
+        <p class="tip">기온 시라카와·다쓰미바시 옆 교토마치야. 예약 시 12/30 영업 확인. 13:00 입장→14:00 종료로 잡으면 오후 일정이 여유롭습니다.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>기온 미야코</b> — 교토 정식·소주 · 13:00 (부정휴 → 예약 시 12/30 영업 확인)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>잇센요쇼쿠 壹銭洋食 本店</b> — 11:00–익일 03:00, 850–950엔, 기온시조역 도보 1분, 회전 빠름</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>기온·시조역 주변 점심집</b> — 현장 대체 — 야사카신사 산책 동선 안에서</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=京都肉 青果サワー 京 miyako" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=京都肉 青果サワー 京 miyako" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 확인 · 대기</span></div>
+        <h3>차료 도쿠리 · 기온 츠지리<span class="jp">茶寮都路里 / 祇園辻利 祇園本店</span></h3>
+        <div class="dist"><b>미야코에서 도보 2분</b><small>약 0.1 km · 야사카신사 도보 5분 · 니시키시장 도보 10분</small></div>
+        <ul class="facts"><li><span>위치</span><span>東山区四条通祇園町南側 573-3 · 기온시조역 도보 3분</span></li><li><span>영업</span><span><b>12/30 10:30–20:30 (LO 19:30)</b> · 12/31 10:30–22:00</span></li><li><span>가격</span><span>특선 도쿠리 파르페 1,850엔~ · 1인 1주문</span></li><li><span>예약</span><span>불가 · 줄 서기</span></li></ul>
+        <p class="tip">14:05 도착 목표, 40분 안에 마무리. 웨이팅이 길면 1층 말차 소프트크림을 테이크아웃해 걸으며 니시키시장으로 이동하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>차료 도쿠리 · 츠지리</b> — 기온 말차·쿠이타 · 14:05, 40분</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>마루후쿠커피 더 팔러</b> — 다이마루 교토 8F, 11:00–21:00 (LO 20:30) — 1/1 휴무라 오늘 꼭</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>1층 말차 소프트크림 테이크아웃</b> — 웨이팅 길면 들고 니시키시장으로</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=茶寮都路里 祇園本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=茶寮都路里 祇園本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">예약 필수</span></div>
+        <h3>이카리야 식당<span class="jp">イカリヤ食堂 · 기야마치</span></h3>
+        <div class="dist"><b>다이마루 교토에서 도보 9분</b><small>약 0.7 km · 기온시조역·교토 가와라마치역 도보 5분</small></div>
+        <ul class="facts"><li><span>위치</span><span>下京区木屋町団栗橋下ル斎藤町 138-2 · 36석</span></li><li><span>영업</span><span>17:30–22:00 (LO 21:00) · 월 휴무(공휴일이면 다음날)</span></li><li><span>가격</span><span>4,000–5,000엔 · 단품 주문 시 테이블 차지 1인 500엔</span></li><li><span>메뉴</span><span>닭다리 콩피, 코코트 수플레, 내추럴 와인</span></li></ul>
+        <p class="tip"><b>18:00 예약</b>(TableCheck 한국어 페이지 · 1개월 전부터). 12/30은 수요일 정상 영업일. 15분 이상 늦으면 취소될 수 있어 17:50에는 도착하세요.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>이카리야 식당</b> — 폰토초·기야마치 · 18:00 예약(TableCheck), 17:50 도착</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>다이마루 교토 8F 레스토랑가</b> — 요시무라·우나후지·스키야키 등, 12/30 22:00까지</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>폰토초·기야마치 다른 가게</b> — 현장 대체 — 당일 전화 예약</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=イカリヤ食堂 京都" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=イカリヤ食堂 京都" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d1231" data-day="d1231">
+    <div class="d-head">
+      <div class="d-date">12/31</div>
+      <div><h2>아라시야마 오전 — 비 오기 전에 → 기타노 산책 → 연말 소바</h2><p>숙소 08:30 → 아라시야마 → 14:00 복귀 → 기타노텐만구·히라노신사 → 다이마루 교토 → 도시코시 소바</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인 · 대기</span></div>
+        <h3>아라시야마 요시무라<span class="jp">嵐山よしむら · 도게쓰교 북쪽</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 0.15 km</b><small>도게쓰교 북쪽 끝 → 도보 2분</small></div>
+        <ul class="facts"><li><span>위치</span><span>右京区嵯峨天龍寺芒ノ馬場町 3 · 강변 50석</span></li><li><span>영업</span><span><b>12/31 11:00–17:00</b> (특별 메뉴) · 1/1 휴무</span></li><li><span>가격</span><span>소바 1,440엔~ · 아라시야마 정식 1,980엔</span></li><li><span>예약</span><span>불가 · 현장 접수</span></li></ul>
+        <p class="tip">창밖으로 도게쓰교와 오이강. 10:45쯤 이름을 적고 근처에서 사진을 찍다가 11:00 첫 타임으로. 11:50에는 나와서 eX cafe로.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>아라시야마 요시무라</b> — 도게쓰교 북쪽 소바 · 11:00 첫 타임, 10:45 이름 적기</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>湯豆腐 松ヶ枝</b> — 도게쓰교 옆, 같은 그룹 — 대기 1시간 이상이면</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>eX cafe</b> — 당고·케이크로 가볍게 → 저녁 소바를 푸짐하게</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=嵐山よしむら" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=嵐山よしむら" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">영업 예정 · 당일 확인</span></div>
+        <h3>eX cafe 아라시야마 본점<span class="jp">eX cafe 京都嵐山本店</span></h3>
+        <div class="dist"><b>요시무라에서 도보 3분</b><small>약 0.2 km · 란덴 아라시야마역 도보 1분</small></div>
+        <ul class="facts"><li><span>위치</span><span>右京区嵯峨天龍寺造路町 35-3 · 67석</span></li><li><span>영업</span><span>9:00–18:00 (LO 17:30) · 부정휴 · 1인 1주문</span></li><li><span>메뉴</span><span>화로 당고 세트, 구로마루 롤, 말차 · 1,000–2,000엔대</span></li><li><span>예약</span><span>불가</span></li></ul>
+        <p class="tip">12/31은 당일 영업시간이 바뀔 수 있어 075-882-6366으로 확인. 12:00–12:50으로 짧게. 정원 보이는 자리는 웨이팅.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>eX cafe 아라시야마 본점</b> — 정원 뷰 디저트 · 12:00–12:50 (075-882-6366 영업 확인)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>% Arabica 교토 아라시야마</b> — 테이크아웃 커피 → 도게쓰교·강변 산책</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>강변 산책 + 편의점 커피</b> — 현장 대체 — 다음 이동 시간 확보</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=eX cafe 京都嵐山本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=eX cafe 京都嵐山本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 · 예약 권장</span></div>
+        <h3>요시무라 다이마루 별저<span class="jp">そば料理 よしむら 大丸京都別邸 · 8F</span></h3>
+        <div class="dist"><b>차 10–15분 · 약 3–4 km (니시진 기준)</b><small>2F 팔찌 매장과 같은 건물</small></div>
+        <ul class="facts"><li><span>위치</span><span>下京区四条通高倉 大丸京都店 8F</span></li><li><span>영업</span><span><b>12/31 11:00–18:00 (LO 17:30)</b> · 1/1·1/2 휴무</span></li><li><span>메뉴</span><span>도시코시 소바 특별 메뉴·소바 안주</span></li><li><span>예약</span><span>일부 시간대 가능</span></li></ul>
+        <p class="tip">17:00 입장 → 17:45 종료. 2F 쇼핑 후 바로 8F. 예약 실패 시 16:50 이전 도착해 줄 서거나 B1 식품관으로 대체.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>요시무라 다이마루 별저</b> — 다이마루 8F, 17:00 입장 → 17:45 종료, 예약 시도</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>다이마루 교토 B1 식품관</b> — 오세치·스시·덴푸라 테이크아웃 (18:00 폐점·품절 주의) → 호텔</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>다이마루 8F 다른 가게</b> — 우나후지·스키야키 등 현장 대체 (예약 실패 시 16:50 이전 도착 줄 서기)</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=よしむら 大丸京都別邸" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=よしむら 大丸京都別邸" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d0101" data-day="d0101">
+    <div class="d-head">
+      <div class="d-date">1/1</div>
+      <div><h2>교토 하쓰모데 → 오사카 — 도톤보리 · 신사이바시 · 신세카이</h2><p>기타노텐만구 07:00 → 10:15 출발 → 오사카 11:30 → 도톤보리 점심 → 비꾸카메라 → 신사이바시 → 쓰텐카쿠 → 다루마</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인</span></div>
+        <h3>와나카 도톤보리 + 킨류라멘<span class="jp">たこ焼道楽 わなか / 金龍ラーメン 道頓堀店</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 0.05 km</b><small>도톤보리 에비스바시 → 도보 1분난바역 → 도보 5–6분(약 0.4 km)</small></div>
+        <ul class="facts"><li><span>위치</span><span>道頓堀 1-6-7 (와나카) · 1-7-26 (킨류)</span></li><li><span>영업</span><span>와나카 10:30–21:00·연중무휴 / 킨류 24시간</span></li><li><span>가격</span><span>와나카 타코야키 6개 500–600엔대 · 킨류 ~1,000엔</span></li><li><span>결제</span><span>와나카 현금/PayPay · <b>킨류 현금만(식권기)</b></span></li></ul>
+        <p class="tip">타코야키는 줄이 길면 킨류를 먼저 먹고 와나카는 테이크아웃. 킨류는 김치·마늘·부추 셀프 토핑이 포인트. 둘 다 1/1 영업.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>와나카 + 킨류라멘</b> — 타코야키·라멘 · 12:00 정각 (줄 길면 킨류 먼저, 와나카는 테이크아웃)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>이치란 도톤보리</b> — 대기 김일 때 대체</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>도톤보리 상점가 안 타코야키·라멘집</b> — 현장 선택 — 1/1은 어디든 대기 있음</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=たこ焼道楽 わなか 道頓堀店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=たこ焼道楽 わなか 道頓堀店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">1/1 영업 예상</span></div>
+        <h3>호시노커피 도톤보리<span class="jp">星乃珈琲店 道頓堀店</span></h3>
+        <div class="dist"><b>와나카에서 도보 2분</b><small>약 0.1 km · 도톤보리 강변 1F</small></div>
+        <ul class="facts"><li><span>위치</span><span>道頓堀 1-6-15 코무라도도톤빌딩 1F</span></li><li><span>영업</span><span>9:00–22:00 (LO 21:30) · 무휴</span></li><li><span>메뉴</span><span>스푸니지 팬케이크·카페라테·모닝 ~1,000–1,800엔</span></li></ul>
+        <p class="tip">강변 창가 자리에서 쉬기 좋음. 14:50–15:30 또는 저녁 전 17:00 이전에 잠깐. 점심 직후는 웨이팅 가능.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>호시노커피 도톤보리</b> — 강변 창가 · 14:50–15:30 또는 17:00 이전</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>마루후쿠커피</b> — 1/1 휴무 → 1/2 루쿠아 이레점·우메다점으로 예정</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>스타벅스·도톤보리 상점가 카페</b> — 현장 대체</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=星乃珈琲店 道頓堀店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=星乃珈琲店 道頓堀店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 · 현금만</span></div>
+        <h3>쿠시카츠 다루마 신세카이 총본점<span class="jp">串かつだるま 新世界総本店</span></h3>
+        <div class="dist"><b>쓰텐카쿠에서 도보 2분</b><small>약 0.1 km · 도부쓰엔마에역 도보 6분</small></div>
+        <ul class="facts"><li><span>위치</span><span>浪速区恵美須東 2-3-9 · 카운터 12석</span></li><li><span>영업</span><span><b>12/30–1/3 10:30–22:30</b> · 연중무휴</span></li><li><span>결제</span><span><b>현금만</b> · 예약 불가 · <b>1인 1드링크</b></span></li><li><span>가격</span><span>1,500–2,500엔</span></li></ul>
+        <p class="tip">17:50–18:00 줄 서기 목표. 소스는 한 번만! 양배추로 소스를 떠서 붓기. 카운터가 좁아 일행과 자리가 나뉠 수 있음.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>쿠시카츠 다루마 신세카이 총본점</b> — 17:50–18:00 줄 서기 · 소스는 한 번만</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>다루마 잔잔점</b> — 잔잔요코초, 같은 시간, 카드·QR 가능 — 총본점 대기 1시간 초과 시</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>텐구 (도테야키)</b> — 현장 대체</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=串かつだるま 新世界総本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=串かつだるま 新世界総本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d0102" data-day="d0102">
+    <div class="d-head">
+      <div class="d-date">1/2</div>
+      <div><h2>오사카 — 오사카성 · 우메다 쇼핑 · 하루카스(또는 신사이바시) · 난바</h2><p>오사카성 09:00 → 루쿠아 점심 11:15 → 요도바시·루쿠아 → 카페 → 하루카스 300 또는 신사이바시 → 난바 저녁</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인 · 예약 권장</span></div>
+        <h3>나니와 로바타 이타다키<span class="jp">浪花ろばた 頂鯛 ルクア大阪店 · 10F</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 4 km</b><small>오사카성 천수각 → 지하철 15–20분루쿠아 10F 내 → 도착 후 도보 1–2분</small></div>
+        <ul class="facts"><li><span>위치</span><span>北区梅田 3-1-3 루쿠아 10F · 90석</span></li><li><span>영업</span><span>11:00–23:00 (LO 21:30)</span></li><li><span>예약</span><span><b>런치 예약은 11:00–11:30 입장만</b> · 90분 이용</span></li><li><span>가격</span><span>런치 1,800–3,000엔대 · 해산물동·계단모둠·와인</span></li></ul>
+        <p class="tip">11:15 예약(06-4256-7695 또는 Tabelog). 추천 구성: 해산물동 + 해산물 계단모둠 + 사이드. 12:45 종료 목표.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>나니와 로바타 이타다키</b> — 루쿠아 10F 해산물 로바타 · 11:15 예약 (06-4256-7695)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>에키 폰테베키오 아 오사카</b> — 루쿠아 10F, 런치 11:00–16:00, 런치세트 1,980–2,500엔, 06-6485-7745</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>루쿠아 오사카 다른 매장</b> — 현장 대체 — 같은 층·인근 층</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=浪花ろばた 頂鯛 ルクア大阪店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=浪花ろばた 頂鯛 ルクア大阪店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">예약 필수</span></div>
+        <h3>메르카파라 루쿠아<span class="jp">メルカパーラー ルクア大阪店 · B2</span></h3>
+        <div class="dist"><b>루쿠아 10F 식당가에서 B2로</b><small>같은 건물 · 도보 3–4분</small></div>
+        <ul class="facts"><li><span>위치</span><span>루쿠아 B2 Kitchen &amp; Market</span></li><li><span>영업</span><span>11:00–23:00 · <b>뷔페 11:00–16:00 입장</b></span></li><li><span>가격</span><span>주말 런치 뷔페 약 2,398엔 · 80분</span></li><li><span>내용</span><span>과일·수제 스위츠·카레·파스타·샐러드 + 드링크 바</span></li></ul>
+        <p class="tip"><b>14:30 예약</b> → 15:50 종료. 16:00 입장 마감이라 늦지 않게. 예약 없이는 사실상 입장이 어렵습니다(080-3738-4028 / OZmall).</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>메르카파라 루쿠아</b> — B2 디저트 · 14:30 예약(080-3738-4028), 16:00 입장 마감</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>와이어드카페 루쿠아</b> — 7F, 1/2 10:30–23:00 — 예약 실패 시</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>마루후쿠커피 루쿠아 이레</b> — 1/2 정상 영업 (1/1만 휴무)</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=メルカパーラー ルクア大阪店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=メルカパーラー ルクア大阪店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인 · 예약 권장</span></div>
+        <h3>치보<span class="jp">千房 道頓堀ビル店 / 千房 千日前本店</span></h3>
+        <div class="dist"><b>난바·도톤보리 중심 → 도보 3–6분</b><small>하루카스 300(덴노지)에서 지하철 8–10분</small></div>
+        <ul class="facts"><li><span>위치</span><span>道頓堀 1-5-5 (도톤보리 빌딩점) · 難波千日前 11-27 (센니치마에 본점)</span></li><li><span>영업</span><span>11:00–23:00 (LO 22:00) · <b>무휴</b></span></li><li><span>가격</span><span>1,500–3,000엔대 · 영어 메뉴</span></li><li><span>예약</span><span><b>온라인 예약 가능</b></span></li></ul>
+        <p class="tip">미즈노가 휴무라 오늘은 치보. 도톤보리 빌딩점은 1–6층 대형점이라 인원이 많아도 수월하고, 직원이 구워줍니다. 18:30 예약.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>치보 도톤보리 빌딩점</b> — 오사카산 오코노미야키 · 18:30 예약, 1–6층 대형점</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>후쿠타로 본점</b> — 千日前 2-3-17, 토·일·공휴일 12:00–23:30, 예약 불가·웨이팅</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>치보 센니치마에 본점</b> — 난바역 도보 5분 — 도톤보리 만석 시</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=千房 道頓堀ビル店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=千房 道頓堀ビル店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d0103" data-day="d0103">
+    <div class="d-head">
+      <div class="d-date">1/3</div>
+      <div><h2>오사카 → 나루토 소용돌이(오전) → 우즈노오카 → 도쿠시마</h2><p>06:15 출발 → 09:40 관조선 → 10:45 우즈노오카 점심 → 12:30 도쿠시마 → 15:00 신춘 아와오도리 → 16:10 비잔 로프웨이 일몰 → 멘오</p></div>
+      <div class="d-count">3곳</div>
+    </div>
+    <div class="grid">
+      <article class="card lunch">
+        <div class="c-top"><span class="meal" style="color:#93600a">점심 · 1순위</span><span class="badge">영업 확인</span></div>
+        <h3>절경레스토랑 우즈노오카<span class="jp">絶景レストラン うずの丘 · 大鳴門橋記念館 2F</span></h3>
+        <div class="dist"><b>일정지와의 거리 · 약 9 km</b><small>나루토 관조선 승선장 → 차 15분(나루토 IC → 아와지시마미나미 IC)</small></div>
+        <ul class="facts"><li><span>위치</span><span>南あわじ市福良丙 936-3 · 우즈노오카 2F</span></li><li><span>영업</span><span>10:00–15:30 (LO 15:00) · 화 휴무 · 12/31·1/1 휴무</span></li><li><span>가격</span><span>1,500–3,000엔대</span></li><li><span>메뉴</span><span>우니샤부, 아와지규, 양파 요리, 시라스</span></li></ul>
+        <p class="tip">10:40 도착 목표. 2F 창가에서 나루토 해협 뷰. 11:30 종료 → 3F 무료 전망대 10분 → 11:50 출발. 예약 불가라 이른 시간이 답.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>절경레스토랑 우즈노오카</b> — 나루토 해협 뷰 · 10:40 도착, 예약 불가라 이른 시간</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>いろり食堂 うずしお</b> — 道の駅うずしお 2F, 10:30–15:00 접수, 시라스동·이로리 정식 (목 휴무 → 1/3 영업), 차 2분</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>道の駅うずしお 매점·식당가</b> — 현장 대체</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=絶景レストラン うずの丘" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=絶景レストラン うずの丘" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="c-top"><span class="meal" style="color:#2c674c">카페 · 1순위</span><span class="badge">선택</span></div>
+        <h3>우즈노오카 3F 전망대·스카이 테라스<span class="jp">うずの丘 屋上展望台 / うずの丘スカイテラス</span></h3>
+        <div class="dist"><b>점심 식당과 같은 건물 3F</b><small>도보 1–2분</small></div>
+        <ul class="facts"><li><span>영업</span><span>시설 9:00–17:00 · 전망대 무료</span></li><li><span>내용</span><span>360° 루프 전망·포토 스폿 · 카페 메뉴는 현장 안내 확인</span></li></ul>
+        <p class="tip">오늘은 카페보다 <b>아와오도리 공연권</b>이 우선. 11:35–11:50은 전망대만 짧게. 도쿠시마 도착 후 회관 1F 기념품점 구경으로 대체.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>우즈노오카 3F 전망대·스카이 테라스</b> — 무료 · 11:35–11:50 짧게 (공연권이 우선)</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>도쿠시마역 커피숍 모리</b> — 저녁 식사 전후 여유가 있을 때</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>회관 1F 아르데요 도쿠시마</b> — 9:00–18:00, 도쿠시마 스위츠·기념품 — 시간 없을 때</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=うずの丘 大鳴門橋記念館" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=うずの丘 大鳴門橋記念館" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+      <article class="card dinner">
+        <div class="c-top"><span class="meal" style="color:#2c456f">저녁 · 1순위</span><span class="badge">영업 확인</span></div>
+        <h3>멘오 도쿠시마역앞 본점<span class="jp">徳島ラーメン麺王 徳島駅前本店</span></h3>
+        <div class="dist"><b>도쿠시마역 도보 3분 · 약 0.15 km</b><small>아와오도리회관에서 차 5분 · 약 1.2 km</small></div>
+        <ul class="facts"><li><span>위치</span><span>寺島本町東 3-6 旭빌딩 1F · 20석</span></li><li><span>영업</span><span>10:00–24:00 · <b>무휴</b></span></li><li><span>가격</span><span>~1,000엔 · 도쿠시마라멘(돼지뼈간장·달콤 삼겹살)</span></li><li><span>결제</span><span>현금·교통IC·PayPay · 주차 없음</span></li></ul>
+        <p class="tip">17:40 이른 저녁. 면 굵기 선택·차슈 추가. 가게가 20석으로 좁으니 한 명이 먼저 가서 줄을 서면 좋습니다. 이노타니 본점은 17:00 마감이라 저녁 불가.</p>
+        <div class="ranks">
+<div class="rk"><b class="r1">1순위</b><span><b>멘오 도쿠시마역앞 본점</b> — 도쿠시마 라멘 · 17:40, 20석이라 한 명이 먼저 줄 서기</span></div>
+<div class="rk"><b class="r2">2순위</b><span><b>Bistroやすな가</b> — 클레멘트 플라자 B1, 17:00–22:00 (LO 21:00), 역 직결, 예약 088-624-5201</span></div>
+<div class="rk"><b class="r3">3순위</b><span><b>도쿠시마역 앞 상점가 식당</b> — 현장 대체</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=麺王 徳島駅前本店" target="_blank" rel="noopener">구글 지도 ↗</a>
+          <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=麺王 徳島駅前本店" target="_blank" rel="noopener">내 위치에서 길찾기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="day-sec" id="d0104" data-day="d0104">
+    <div class="d-head">
+      <div class="d-date">1/4</div>
+      <div><h2>도쿠시마 → 다카마쓰공항, 11:00 출국</h2><p>07:15–07:30 출발(원안 07:30) → 08:45–09:00 공항 → 주유·09:15 차 반납 → 11:00 출국 · 닛산 다카마쓰공항점(08:00–20:00)</p></div>
+      <div class="d-count">0곳</div>
+    </div>
+    <div class="grid">
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>본 페이지는 <b>일본여행 일정(index.html)</b>의 식당 카드를 날짜별로 정리한 별도 페이지입니다. 12/26 점심은 렌터카 인수 후 <b>모리야(もり家) 본점</b> 기준입니다.</div>
+    <a href="index.html">전체 일정으로 돌아가기 →</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var secs=[].slice.call(document.querySelectorAll('.day-sec'));
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on')});
+      c.classList.add('on');
+      var d=c.getAttribute('data-day');
+      secs.forEach(function(s){
+        s.style.display=(d==='all'||s.getAttribute('data-day')===d)?'':'none';
+      });
+      if(d!=='all'){var t=document.getElementById(d); if(t) window.scrollTo({top:t.offsetTop-120,behavior:'smooth'});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
